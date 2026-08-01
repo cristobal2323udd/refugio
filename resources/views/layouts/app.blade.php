@@ -8,12 +8,18 @@
     <title>@yield('titulo', 'Refugio')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900">
+<body class="min-h-screen bg-lienzo font-sans text-tinta antialiased">
 
-    <nav class="bg-white shadow-sm">
-        <div class="mx-auto flex max-w-3xl gap-6 px-6 py-4 font-medium">
-            <a href="{{ route('animales.index') }}">Refugio</a>
-            <a href="{{ route('animales.create') }}">Agregar animal</a>
+    <nav class="border-b border-linea bg-white">
+        <div class="mx-auto flex max-w-3xl items-center gap-6 px-6 py-4">
+            <a href="{{ route('animales.index') }}" class="font-titulo text-lg font-bold">
+                Refugio
+            </a>
+
+            <span class="ml-auto flex items-center gap-5 text-sm font-semibold text-apagado">
+                <a href="{{ route('animales.index') }}" class="hover:text-primario">Los animales</a>
+                <a href="{{ route('animales.create') }}" class="hover:text-primario">Agregar</a>
+            </span>
         </div>
     </nav>
 
@@ -21,7 +27,11 @@
         {{-- El mensaje que dejan los redirect()->with('ok', ...) del controlador.
              Se muestra una sola vez y después desaparece solo. --}}
         @if (session('ok'))
-            <p class="mb-6 rounded-lg bg-emerald-50 px-4 py-3 text-emerald-800 ring-1 ring-emerald-200">
+            <p class="entra mb-4 flex items-center gap-2 rounded-[10px] border border-exito-linea bg-exito-suave px-3.5 py-2.5 text-sm font-semibold text-exito">
+                <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                </svg>
                 {{ session('ok') }}
             </p>
         @endif
@@ -29,7 +39,7 @@
         @yield('contenido')
     </main>
 
-    <footer class="mx-auto max-w-3xl px-6 py-6 text-sm text-slate-500">
+    <footer class="mx-auto max-w-3xl px-6 pb-10 text-sm text-apagado">
         IIP323W · 2026
     </footer>
 </body>

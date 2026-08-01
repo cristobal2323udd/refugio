@@ -3,61 +3,77 @@
 @section('titulo', 'Refugio')
 
 @section('contenido')
-    <div class="flex items-center justify-between">
-        <h1 class="text-2xl font-bold">Refugio</h1>
+    <div class="mb-5 flex items-center justify-between gap-3">
+        <h1 class="font-titulo text-2xl font-bold">Refugio</h1>
 
         <a href="{{ route('animales.create') }}"
-           class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
-            + Agregar animal
+           class="inline-flex items-center gap-1.5 rounded-lg bg-primario px-3.5 py-2 text-sm font-semibold text-white hover:bg-primario-fuerte">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5v14" />
+            </svg>
+            Agregar animal
         </a>
     </div>
 
     @if ($animales->isEmpty())
-        <p class="mt-8 text-slate-500">Todavía no hay animales en el refugio.</p>
+        <p class="rounded-tarjeta border border-linea bg-white px-6 py-12 text-center text-apagado italic shadow-tarjeta">
+            Todavía no hay animales en el refugio.
+        </p>
     @else
-        <table class="mt-6 w-full rounded-lg bg-white text-sm shadow-sm">
-            @foreach ($animales as $animal)
-                <tr class="border-b border-slate-100 last:border-0">
-                    <td class="px-4 py-3 font-medium">{{ $animal->nombre }}</td>
-                    <td class="px-4 py-3 text-slate-500">{{ $animal->especie }}</td>
-                    <td class="px-4 py-3 text-slate-500">{{ $animal->edad }} años</td>
-                    <td class="px-4 py-3">
-                        @if ($animal->adoptado)
-                            <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs text-emerald-800">Adoptado</span>
-                        @else
-                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">En el refugio</span>
-                        @endif
-                    </td>
-                    <td class="px-4 py-3 text-right whitespace-nowrap">
-                        <a href="{{ route('animales.edit', $animal) }}"
-                           class="rounded-md border border-slate-200 px-3 py-1.5 hover:bg-slate-50">
-                            Editar
-                        </a>
+        <div class="overflow-hidden rounded-tarjeta border border-linea bg-white shadow-tarjeta">
+            <table class="w-full text-sm">
+                @foreach ($animales as $animal)
+                    <tr class="border-t border-linea first:border-t-0 {{ $animal->adoptado ? 'opacity-60' : '' }}">
+                        <td class="w-10 py-3 pl-4">
+                            <x-icono-especie :especie="$animal->especie" />
+                        </td>
 
-                        {{-- El botón desaparece si ya está adoptado. --}}
-                        @unless ($animal->adoptado)
-                            <form method="POST" action="{{ route('animales.adoptar', $animal) }}" class="inline">
-                                @csrf
-                                @method('PATCH')
+                        <td class="py-3 pr-3 font-bold">{{ $animal->nombre }}</td>
+                        <td class="py-3 pr-3 text-apagado">{{ $animal->especie }}</td>
+                        <td class="py-3 pr-3 text-apagado">{{ $animal->edad }} años</td>
 
-                                <button class="rounded-md border border-slate-200 px-3 py-1.5 hover:bg-slate-50">
-                                    Adoptar
-                                </button>
-                            </form>
-                        @endunless
+                        <td class="py-3 pr-3">
+                            @if ($animal->adoptado)
+                                <span class="rounded-full bg-exito-suave px-2.5 py-1 text-xs font-bold text-exito">Adoptado</span>
+                            @else
+                                <span class="rounded-full bg-primario-suave px-2.5 py-1 text-xs font-bold text-primario-fuerte">En el refugio</span>
+                            @endif
+                        </td>
 
-                        <form method="POST" action="{{ route('animales.destroy', $animal) }}" class="inline">
-                            @csrf
-                            @method('DELETE')
+                        <td class="py-3 pr-4">
+                            <div class="flex justify-end gap-1.5">
+                                <a href="{{ route('animales.edit', $animal) }}"
+                                   class="rounded-lg border border-linea px-2.5 py-1.5 text-xs font-semibold hover:border-primario hover:bg-primario-suave">
+                                    Editar
+                                </a>
 
-                            <button onclick="return confirm('¿Eliminar la ficha?')"
-                                    class="rounded-md border border-red-200 px-3 py-1.5 text-red-700 hover:bg-red-50">
-                                Eliminar
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            @endforeach
-        </table>
+                                {{-- El botón desaparece si ya está adoptado. --}}
+                                @unless ($animal->adoptado)
+                                    <form method="POST" action="{{ route('animales.adoptar', $animal) }}">
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <button class="rounded-lg border border-linea px-2.5 py-1.5 text-xs font-semibold hover:border-primario hover:bg-primario-suave">
+                                            Adoptar
+                                        </button>
+                                    </form>
+                                @endunless
+
+                                <form method="POST" action="{{ route('animales.destroy', $animal) }}">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button onclick="return confirm('¿Eliminar la ficha?')"
+                                            class="rounded-lg border border-peligro-linea px-2.5 py-1.5 text-xs font-semibold text-peligro hover:bg-peligro-suave">
+                                        Eliminar
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @endforeach
+            </table>
+        </div>
     @endif
 @endsection

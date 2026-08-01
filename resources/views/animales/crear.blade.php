@@ -3,44 +3,46 @@
 @section('titulo', 'Nuevo animal')
 
 @section('contenido')
-    <h1 class="text-2xl font-bold">Nuevo animal</h1>
+    <h1 class="mb-5 font-titulo text-2xl font-bold">Nuevo animal</h1>
 
-    <form method="POST" action="{{ route('animales.store') }}" class="mt-6 max-w-sm space-y-4">
+    <form method="POST" action="{{ route('animales.store') }}"
+          class="grid max-w-md gap-3.5 rounded-tarjeta border border-linea bg-white p-6 shadow-tarjeta">
         {{-- Sin esta línea Laravel responde 419 Page Expired. --}}
         @csrf
 
-        <div>
-            <label class="block text-sm font-medium">Nombre</label>
+        <label class="grid gap-1">
+            <span class="text-xs font-bold text-apagado">Nombre</span>
             <input name="nombre" value="{{ old('nombre') }}"
-                   class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
-            @error('nombre') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
-        </div>
+                   class="rounded-[9px] border px-3 py-2 focus-visible:outline-2 focus-visible:outline-primario {{ $errors->has('nombre') ? 'border-peligro bg-peligro-tenue' : 'border-linea' }}">
+            @error('nombre') <span class="entra text-xs font-semibold text-peligro">{{ $message }}</span> @enderror
+        </label>
 
-        <div>
-            <label class="block text-sm font-medium">Edad</label>
+        <label class="grid gap-1">
+            <span class="text-xs font-bold text-apagado">Edad</span>
             <input name="edad" value="{{ old('edad') }}"
-                   class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
-            @error('edad') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
-        </div>
+                   class="rounded-[9px] border px-3 py-2 focus-visible:outline-2 focus-visible:outline-primario {{ $errors->has('edad') ? 'border-peligro bg-peligro-tenue' : 'border-linea' }}">
+            @error('edad') <span class="entra text-xs font-semibold text-peligro">{{ $message }}</span> @enderror
+        </label>
 
-        <div>
-            <label class="block text-sm font-medium">Especie</label>
-            <select name="especie" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+        <label class="grid gap-1">
+            <span class="text-xs font-bold text-apagado">Especie</span>
+            <select name="especie"
+                    class="rounded-[9px] border px-3 py-2 focus-visible:outline-2 focus-visible:outline-primario {{ $errors->has('especie') ? 'border-peligro bg-peligro-tenue' : 'border-linea' }}">
                 <option value="perro" @selected(old('especie') === 'perro')>perro</option>
                 <option value="gato" @selected(old('especie') === 'gato')>gato</option>
                 <option value="pajaro" @selected(old('especie') === 'pajaro')>pájaro</option>
                 <option value="conejo" @selected(old('especie') === 'conejo')>conejo</option>
             </select>
-            @error('especie') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
-        </div>
+            @error('especie') <span class="entra text-xs font-semibold text-peligro">{{ $message }}</span> @enderror
+        </label>
 
-        <div class="flex gap-3 pt-2">
-            <button class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+        <div class="mt-1 flex gap-2">
+            <button class="rounded-lg bg-primario px-4 py-2 text-sm font-semibold text-white hover:bg-primario-fuerte">
                 Guardar
             </button>
 
             <a href="{{ route('animales.index') }}"
-               class="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50">
+               class="rounded-lg border border-linea px-4 py-2 text-sm font-semibold hover:border-primario hover:bg-primario-suave">
                 Cancelar
             </a>
         </div>
